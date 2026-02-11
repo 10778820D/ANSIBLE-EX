@@ -9,7 +9,7 @@ all:
       # 🎯 IP de la máquina cliente (VM donde instalaremos la app)
       # EN EL EXAMEN: Cambia esto por la IP que te den
       # EJEMPLO: 192.168.1.100, 10.0.0.50, etc.
-      ansible_host: 34.224.51.195
+      ansible_host: 54.242.219.54
 
       # 👤 Usuario SSH para acceder a la máquina cliente
       # IMPORTANTE: Debe ser el mismo usuario al que le enviaste la llave pública
