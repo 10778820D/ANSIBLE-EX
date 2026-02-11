@@ -1,0 +1,29 @@
+# ═════════════════════════════════════════════════════════════════
+# ARCHIVO DE INVENTARIO PARA ANSIBLE
+# Este archivo define a QUIÉN y CÓMO Ansible ejecutará las tareas
+# ═════════════════════════════════════════════════════════════════
+
+all:
+  hosts:
+    web1:
+      # 🎯 IP de la máquina cliente (VM donde instalaremos la app)
+      # EN EL EXAMEN: Cambia esto por la IP que te den
+      # EJEMPLO: 192.168.1.100, 10.0.0.50, etc.
+      ansible_host: 34.224.51.195
+
+      # 👤 Usuario SSH para acceder a la máquina cliente
+      # IMPORTANTE: Debe ser el mismo usuario al que le enviaste la llave pública
+      # EN EL EXAMEN: Si el usuario es distinto (ej: ubuntu, ansible), cámbialo aquí
+      ansible_user: ubuntu
+
+      # 🔑 Ruta a la clave privada SSH (.pem) para AWS
+      # IMPORTANTE: Sube tu archivo .pem al workspace y actualiza la ruta aquí
+      ansible_ssh_private_key_file: ./key.pem
+
+      # 🐍 Intérprete Python en la máquina cliente
+      # Normalmente es /usr/bin/python3 en distribuciones modernas
+      ansible_python_interpreter: /usr/bin/python3
+
+      # ❌ IMPORTANTE: NO USES ansible_connection: local para máquinas remotas
+      # ansible_connection: local solo para localhost (tu PC)
+      # Si NO está este parámetro, Ansible usará SSH automáticamente ✅
